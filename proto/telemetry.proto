@@ -1,0 +1,24 @@
+syntax = "proto3";
+package heliora.telemetry.v1;
+
+// Emitted by edge-gateway and device-simulator onto device.telemetry.raw.
+// Archived raw to the telemetry-lake S3 bucket by telemetry-ingest.
+message TelemetryFrame {
+  string device_id = 1;          // e.g. hlx-thermo-200, hlx-gateway-x1
+  string schema_version = 2;      // bump on breaking change
+  int64 captured_at_ms = 3;
+  repeated Metric metrics = 4;
+  map<string, string> labels = 5;
+}
+
+message Metric {
+  string name = 1;                // temperature_c, vibration_hz, pressure_kpa
+  double value = 2;
+  Unit unit = 3;
+  enum Unit {
+    UNIT_UNSPECIFIED = 0;
+    CELSIUS = 1;
+    HERTZ = 2;
+    KILOPASCAL = 3;
+  }
+}

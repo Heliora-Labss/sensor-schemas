@@ -1,0 +1,18 @@
+syntax = "proto3";
+package heliora.devices.v1;
+
+// Device registry records; mirrored into the heliora_fleet Postgres database
+// by edge-gateway and served read-only by control-api.
+message Device {
+  string device_id = 1;
+  string model = 2;               // hlx-thermo-200, hlx-vibration-mini, ...
+  string fleet_id = 3;
+  FirmwareVersion firmware = 4;
+}
+
+message FirmwareVersion {
+  int32 major = 1;
+  int32 minor = 2;
+  int32 patch = 3;
+  string hash = 4;
+}

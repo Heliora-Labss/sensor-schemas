@@ -1,0 +1,17 @@
+syntax = "proto3";
+package heliora.commands.v1;
+
+// Commands consumed by edge-gateway from device.commands.
+message DeviceCommand {
+  string device_id = 1;
+  string correlation_id = 2;
+  oneof payload {
+    Reboot reboot = 3;
+    SetSampleRate set_sample_rate = 4;
+    LedBlink led_blink = 5;
+  }
+}
+
+message Reboot { string reason = 1; }
+message SetSampleRate { int32 hz = 1; }
+message LedBlink { int32 times = 1; }
