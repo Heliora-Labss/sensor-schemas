@@ -1,2 +1,4 @@
 // per-fleet-rate-limit — branch-only sketch (HEL-543).
 // Full implementation pending review; see the tracking ticket.
+
+# review follow-up: addressed naming nits
